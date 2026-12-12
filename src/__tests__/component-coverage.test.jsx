@@ -78,6 +78,7 @@ beforeAll(() => {
 
 afterEach(() => {
   cleanup();
+  vi.useRealTimers();
   document.head.querySelectorAll('meta, link, script[data-seo-jsonld], script[data-seo-breadcrumb]').forEach((node) => node.remove());
 });
 
@@ -331,8 +332,11 @@ describe('shared components', () => {
       </MemoryRouter>,
     );
     act(() => vi.advanceTimersByTime(350));
-    expect(screen.getByRole('navigation', { name: 'Table of contents' })).toBeTruthy();
-    vi.useRealTimers();
+    const toc = screen.getByText('On this page').closest('nav');
+    expect(toc?.getAttribute('aria-label')).toBe('Table of contents');
+    expect([...toc.querySelectorAll('a')].map((link) => link.getAttribute('href')))
+      .toEqual(['#first-heading', '#second-heading']);
+    expect(toc.querySelector('a[aria-current="location"]')?.getAttribute('href')).toBe('#second-heading');
 
     expect(organizationSchema()['@type']).toBe('Organization');
     expect(protocolSchema()['@type']).toBe('TechArticle');
