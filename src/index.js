@@ -1,13 +1,4 @@
-/**
- * @marty/blog - package entry point
- *
- * Exports all blog components and data for use in marty-ui (or any host app).
- *
- * Usage in marty-ui:
- *
- *   import { BlogPage, BlogPostPage, AuthorsPage, AuthorPage } from '@marty/blog';
- *   import { BLOG_POSTS, BLOG_AUTHORS, GUIDE_CHAPTERS } from '@marty/blog/data';
- */
+// Public components and content for applications that render Marty Blog.
 
 // Page components
 export { default as BlogPage } from './components/BlogPage.jsx';
